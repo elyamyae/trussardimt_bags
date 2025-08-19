@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz: Узнай сумку</title>
+  <style>
+    body {
+      display: flex; justify-content: center; align-items: center;
+      height: 100vh; background: #f5f5f5; margin: 0; font-family: sans-serif;
+    }
+    #deck {
+      position: relative; width: 320px; height: 480px;
+    }
+    .card {
+      width: 100%; height: 100%;
+      position: absolute; border-radius: 12px;
+      background: #fff; display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    }
+    .card img {
+      max-width: 90%; max-height: 70%; border-radius: 8px;
+    }
+    .card h3 { margin-top: 15px; }
+    #result {
+      position: absolute; bottom: -60px; width: 100%;
+      text-align: center; font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div id="deck">
+    <div class="card" data-answer="tote">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/65/Tote_bag_example.jpg" alt="Сумка">
+      <h3>Tote</h3>
+    </div>
+    <div class="card" data-answer="baguette">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/1d/Fendi_baguette.jpg" alt="Сумка">
+      <h3>Baguette</h3>
+    </div>
+    <div class="card" data-answer="hobo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/38/Hobo_bag.jpg" alt="Сумка">
+      <h3>Hobo</h3>
+    </div>
+    <div id="result"></div>
+  </div>
+
+  <script src="https://hammerjs.github.io/dist/hammer.min.js"></script>
+  <script>
+    const deck = document.getElementById('deck');
+    const cards = Array.from(deck.getElementsByClassName('card'));
+    const result = document.getElementById('result');
+
+    cards.forEach(card => {
+      const hammertime = new Hammer(card);
+
+      hammertime.on('swipeleft swiperight', ev => {
+        if (ev.type === 'swiperight') {
+          result.textContent = "✔ Правильно!";
+        } else {
+          result.textContent = "❌ Неправильно!";
+        }
+        card.remove();
+      });
+    });
+  </script>
+</body>
+</html>
